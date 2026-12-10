@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: parser-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: DbParser
+      MYSQL_USER: ${MYSQL_USER:-parser-app}
+      # No default password is baked into this file: set MYSQL_PASSWORD and
+      # MYSQL_ROOT_PASSWORD in the environment before starting the stack.
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina MYSQL_PASSWORD no ambiente antes de subir o banco}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no ambiente antes de subir o banco}
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
